@@ -1,0 +1,32 @@
+name: edexcel_rs_examiner
+description: High-performance Edexcel RS grading app for S23 Ultra.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Core Features for S23 Ultra & Grading
+  camera: ^0.10.5 # High res capture
+  google_mlkit_digital_ink_recognition: ^0.11.0 # Handwriting OCR
+  image_picker: ^1.0.4 # Alternative input
+  
+  # Backend & Data
+  http: ^1.1.0 # Communicate with Python FastAPI
+  cloud_firestore: ^4.13.0 # Student Database
+  firebase_core: ^2.23.0
+  
+  # UI/UX
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

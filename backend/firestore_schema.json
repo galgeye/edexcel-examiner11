@@ -1,0 +1,60 @@
+{
+    "project_name": "Edexcel RS Route A Examiner",
+    "collections": {
+        "students": {
+            "document_id": "student_uid",
+            "fields": {
+                "name": "string",
+                "email": "string",
+                "joined_date": "timestamp",
+                "topic_weaknesses": {
+                    "type": "map",
+                    "description": "Aggregated scores per topic area",
+                    "example": {
+                        "Beliefs and Teachings": 0.85,
+                        "Marriage and the Family": 0.62
+                    }
+                }
+            },
+            "subcollections": {
+                "exam_results": {
+                    "document_id": "exam_id",
+                    "fields": {
+                        "timestamp": "timestamp",
+                        "paper_reference": "string (e.g., '2023-Paper-1')",
+                        "total_score": "integer",
+                        "grade_boundary": "string (e.g., '9', '5', 'U')",
+                        "questions": {
+                            "type": "array",
+                            "items": {
+                                "question_number": "string",
+                                "question_type": "string (a|b|c|d)",
+                                "max_marks": "integer",
+                                "awarded_marks": "integer",
+                                "feedback": "string",
+                                "topic_tag": "string",
+                                "missing_sowa": "boolean"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "mark_schemes": {
+            "document_id": "paper_id",
+            "fields": {
+                "paper_name": "string",
+                "questions": {
+                    "type": "array",
+                    "items": {
+                        "number": "string",
+                        "type": "enum(a, b, c, d)",
+                        "text": "string",
+                        "indicative_content": "string",
+                        "sowa_required": "boolean"
+                    }
+                }
+            }
+        }
+    }
+}
