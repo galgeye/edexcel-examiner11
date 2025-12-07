@@ -19,8 +19,11 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.19.0'
           channel: 'stable'
+
+      - name: Generate Android Scaffolding (Fix Gradle Mismatch)
+        working-directory: ./route_a_examiner
+        run: flutter create . --platforms android
 
       - name: Get Dependencies
         working-directory: ./route_a_examiner
