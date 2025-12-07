@@ -23,7 +23,9 @@ jobs:
 
       - name: Generate Android Scaffolding (Fix Gradle Mismatch)
         working-directory: ./route_a_examiner
-        run: flutter create . --platforms android
+        run: |
+          rm -rf android
+          flutter create . --platforms android
 
       - name: Get Dependencies
         working-directory: ./route_a_examiner
